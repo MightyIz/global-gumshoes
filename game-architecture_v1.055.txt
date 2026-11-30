@@ -1,0 +1,12 @@
+GLOBAL GUMSHOES - ARCHITECTURE ADDENDUM v1.055 (2026-11-24, game v1.208)
+NEW cutscenes20.js (loaded after trophy20.js). Exposes window.ggCS = {freeze, win(mugshot->cell), mugshot, cell, chase, getaway(+Buddy trail), stakeout, apology, rank, wallHTML}.
+Engine stage(o): overlay #gg-cs, SVG backdrop (outdoor sky kinds day/dusk/night/rain with GG_SCAPES skyline, or room kinds cell/book/office), .cs-act layer for actors (E.add img/emoji, E.html, E.A=WAAPI animate, E.bub bubbles, E.T timers), E.end(done, delay) shows button + Skip. Reduced-motion collapses timings.
+GOTCHA: SUS_IMG, GG_SHADOWS, POLICE are top-level const/var in other scripts - NOT always on window. Use typeof X !== "undefined" (window.SUS_IMG was undefined).
+Hooks (small edits to existing files):
+ - arrest20.js scene(kind): if warrant suspect exists and kind is perp/wrong -> ggCS.freeze(w, then scene(kind,1)). Perp onDone -> ggCS.win(t, onDone) once (mugshot + cell) before S.over. Wrong onDone -> ggCS.apology(w, onDone) once before escape().
+ - rank20.js show(n,noCS): plays ggCS.rank(b) first, then the promotion card.
+ - trophy20.js: new tab "wall" -> ggCS.wallHTML().
+ - ggSniff/ggSight2 wrapped in cutscenes20.js: kind close -> chase; stolen & not rookie & !S._stake & 60% -> stakeout; else getaway (vehicle silhouette + dropped item + Buddy trail); each then runs the original Buddy's Nose scene.
+Wall of Fame: localStorage "gg-wall" = {slug:{name,n,times,city,date}}; n = booking number.
+Getaway shows only the vehicle SHAPE as a dark silhouette (colour stays a clue).
+Test: ggCS.<scene>(S.sus[S.thiefIdx], ()=>{}) in a started case; flow via ggArrestTest.foundThief() with S.warrantFor set.

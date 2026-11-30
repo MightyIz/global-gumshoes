@@ -1,0 +1,22 @@
+GLOBAL GUMSHOES - CHANGELOG (v1.208)
+2026-11-24 (Tue)
+2026-11-24  v1.208  Nine cut scenes (new cutscenes20.js):
+  1 Freeze! police surround the warrant suspect, hands up (arrest20.js hook, before the busted / wrong scene)
+  2 Mugshot booking after a win, camera flash, number plate, photo pinned; saved to the Wall of Fame (localStorage gg-wall)
+  3 Cell scene, Chief reads the thief's motive
+  4 Close-call chase: thief silhouette sprints past, Buddy on their heels
+  5 Getaway: dark vehicle silhouette drives off (shape only, colour stays a clue), drops the item
+  6 Buddy follows the scent trail to the dropped item, then the normal Buddy's Nose scene
+  7 Wrong-arrest apology: police give a donut, suspect glares and walks off
+  8 Rank promotion ceremony before the promotion card (badge pinned on coat, crowd, confetti)
+  9 Rainy stakeout: silhouette passes a lit window (60% of night sightings, once per case, not on rookie)
+  Trophy Room: new "Wall" tab (Wall of Fame, 40 slots).
+  Edited: arrest20.js, rank20.js, trophy20.js, index.html (script tag). Pre-change copies: *_pre208 in work/.
+v1.207 The pop-up clue box above the magnifying glass now works on ALL magnifiers (mgOpen pop default; pop:false for old caption).
+v1.206 Photo magnifier: hidden person is a dark silhouette of the thief's hi-res picture with only the clue part in colour; clue opens in a box above the glass.
+v1.205 Photo magnifier uses the thief's hi-res suspect picture (figureReal).
+v1.204 HI-RES SUSPECT ART: all 40 suspects at 160x224, poses i/c/u/j/m/k/h, new suspects_hd20.js, smooth silhouettes. (Files in Drive Elements/Suspects HD.)
+v1.203 Suspects share traits, fewer suspect clues, harder warrants (lineup20.js).
+v1.202 Landing quiz first on arrival, game-show quiz screen, world-map button.
+v1.201 Logo lettering solid. v1.200 Official logos. v1.199 Help screen and emoji toolbar. v1.193-v1.198 printables and tips.
+NOT VERIFIED on a real phone: v1.202 to v1.208 (headless Chrome only). The main index.html is not backed up in Drive (too large).
